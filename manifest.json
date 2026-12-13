@@ -1,7 +1,7 @@
 {
-  "name": "Tokyo and Aomori Trip",
-  "short_name": "Tokyo/Aomori",
-  "description": "Triple.Cell 東京・青森旅行行程 App",
+  "name": "Osaka and San'in Trip",
+  "short_name": "Osaka/San'in",
+  "description": "Triple.Cell 大阪・山陰旅行行程 App",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",

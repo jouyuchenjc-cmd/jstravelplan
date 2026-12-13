@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Tokyo &amp; Aomori Trip">
+<meta name="apple-mobile-web-app-title" content="Osaka &amp; San'in Trip">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="theme-color" content="#f3eee8">
-<title>Tokyo and Aomori Trip</title>
+<title>Osaka and San'in Trip</title>
 <link rel="manifest" href="manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -182,13 +182,13 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 <div id="home" class="screen active">
   <div class="home-ill"><img src="illustration.png" alt="Triple.Cell" draggable="false"></div>
   <div class="home-meta">
-    <div class="home-dates">09.25 (Fri) — 10.04 (Sun)</div>
-    <div class="home-sub">TOKYO・AOMORI, JAPAN</div>
-    <div class="home-title">Japan 10 Days</div>
+    <div class="home-dates">01.09 (Sat) — 01.16 (Sat)</div>
+    <div class="home-sub">OSAKA・SAN'IN, JAPAN</div>
+    <div class="home-title">Japan 8 Days</div>
   </div>
   <div class="nav-grid">
-    <div class="nav-btn" onclick="go('flight')"><div class="nb-icon">01</div><div class="nb-label">Flight Info</div><div class="nb-sub">Joy · Milla</div></div>
-    <div class="nav-btn" onclick="go('day')"><div class="nb-icon">02</div><div class="nb-label">Day</div><div class="nb-sub">行程 Day 01–10</div></div>
+    <div class="nav-btn" onclick="go('flight')"><div class="nb-icon">01</div><div class="nb-label">Flight Info</div><div class="nb-sub">去程 · 回程</div></div>
+    <div class="nav-btn" onclick="go('day')"><div class="nb-icon">02</div><div class="nb-label">Day</div><div class="nb-sub">行程 Day 01–08</div></div>
     <div class="nav-btn" onclick="go('weather')"><div class="nb-icon">03</div><div class="nb-label">Weather</div><div class="nb-sub">即時天氣預報</div></div>
     <div class="nav-btn" onclick="go('cost')"><div class="nb-icon">04</div><div class="nb-label">Cost</div><div class="nb-sub">記錄花費</div></div>
   </div>
@@ -196,10 +196,6 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 
 <div id="flight" class="screen">
   <div class="s-header"><div class="back-btn" onclick="go('home')">←</div><div class="s-title">Flight Info</div></div>
-  <div class="wx-loc-tabs" id="flightPersonTabs">
-    <div class="wlt active" data-person="Joy" onclick="setFlightPerson(this)">Joy</div>
-    <div class="wlt" data-person="Milla" onclick="setFlightPerson(this)">Milla</div>
-  </div>
   <div class="s-body" id="flightBody"></div>
 </div>
 
@@ -213,12 +209,10 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
   <div class="s-header"><div class="back-btn" onclick="go('home')">←</div><div class="s-title">Weather</div></div>
   <div class="wx-loc-tabs">
     <div class="wlt active" onclick="setWxGeo(this)">現在位置</div>
-    <div class="wlt" data-name="東京" data-lat="35.6762" data-lng="139.6503" onclick="setWxFixed(this)">東京</div>
-    <div class="wlt" data-name="青森" data-lat="40.8244" data-lng="140.7400" onclick="setWxFixed(this)">青森</div>
-    <div class="wlt" data-name="八戶" data-lat="40.5122" data-lng="141.4883" onclick="setWxFixed(this)">八戶</div>
-    <div class="wlt" data-name="弘前" data-lat="40.6031" data-lng="140.4640" onclick="setWxFixed(this)">弘前</div>
-    <div class="wlt" data-name="盛岡" data-lat="39.7036" data-lng="141.1527" onclick="setWxFixed(this)">盛岡</div>
-    <div class="wlt" data-name="鎌倉" data-lat="35.3197" data-lng="139.5466" onclick="setWxFixed(this)">鎌倉</div>
+    <div class="wlt" data-name="大阪" data-lat="34.6937" data-lng="135.5023" onclick="setWxFixed(this)">大阪</div>
+    <div class="wlt" data-name="鳥取" data-lat="35.5011" data-lng="134.2351" onclick="setWxFixed(this)">鳥取</div>
+    <div class="wlt" data-name="出雲" data-lat="35.3670" data-lng="132.7547" onclick="setWxFixed(this)">出雲</div>
+    <div class="wlt" data-name="松江" data-lat="35.4681" data-lng="133.0484" onclick="setWxFixed(this)">松江</div>
   </div>
   <div class="s-body"><div id="wxBox"><div class="wx-loading">載入中…</div></div></div>
 </div>
@@ -256,7 +250,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
       <label class="cf-lbl">名稱 Name</label>
       <input class="cf-in" id="cf-name" type="text" placeholder="ex. 勝尾寺入場費">
       <label class="cf-lbl">匯率 Rate</label>
-      <input class="cf-in" id="cf-rate" type="number" value="0.21" step="0.01">
+      <input class="cf-in" id="cf-rate" type="number" value="0.25" step="0.01">
       <label class="cf-lbl">付款方式 Payment</label>
       <select class="cf-sel" id="cf-pay"><option value="Cash">Cash</option><option value="Card">Card</option></select>
       <div class="cf-row">
@@ -273,11 +267,14 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
       <label class="cf-lbl">天數 Day</label>
       <select class="cf-sel" id="cf-day">
         <option value="第0天">第0天 · 行前準備</option>
-        <option value="第01天">第01天 · 09/25</option><option value="第02天">第02天 · 09/26</option>
-        <option value="第03天">第03天 · 09/27</option><option value="第04天">第04天 · 09/28</option>
-        <option value="第05天">第05天 · 09/29</option><option value="第06天">第06天 · 09/30</option>
-        <option value="第07天">第07天 · 10/01</option><option value="第08天">第08天 · 10/02</option>
-        <option value="第09天">第09天 · 10/03</option><option value="第10天">第10天 · 10/04</option>
+        <option value="第01天">第01天 · 01/09</option>
+        <option value="第02天">第02天 · 01/10</option>
+        <option value="第03天">第03天 · 01/11</option>
+        <option value="第04天">第04天 · 01/12</option>
+        <option value="第05天">第05天 · 01/13</option>
+        <option value="第06天">第06天 · 01/14</option>
+        <option value="第07天">第07天 · 01/15</option>
+        <option value="第08天">第08天 · 01/16</option>
       </select>
       <label class="cf-lbl">備註 Note</label>
       <input class="cf-in" id="cf-note" type="text" placeholder="選填">
@@ -293,7 +290,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 
 <script>
 const NOTION_WORKER_URL='https://traveluse.jouyu-chen-jc.workers.dev';
-const NOTION_DB_ID='9c3d725a810f40a898fe1c2220cc8c52';
+const NOTION_DB_ID='14f85e19d1c681adb0aded1cb7b14eab';
 const NOTION_DIRECT_TOKEN='';
 const NANKAI='https://www.nankai.co.jp/tc_railway/access-timetable?utm_source=fmo_tc&utm_medium=redirect&utm_campaign=access-timetable';
 
@@ -338,14 +335,15 @@ function buildDaysFromRows(rows){
     const name=cleanNotionText(notionPlain(p['Name']));
     if(!name)return;
     let note=cleanNotionText(notionPlain(p['備註']));
-    const address=cleanNotionText(notionPlain(p['地址']));
+    const place=p['地址']?.place;
+    const address=cleanNotionText(place?(place.name||place.address||''):notionPlain(p['地址']));
     const arrive=p['抵達方式']?.select?.name;
     const prefix=[arrive,address].filter(Boolean).join(' · ');
     if(prefix)note=note?`${prefix}\n${note}`:prefix;
     const date=p['日期']?.date?.start||null;
     if(!groups[dayKey])groups[dayKey]={date:null,items:[]};
     if(date&&!groups[dayKey].date)groups[dayKey].date=date;
-    groups[dayKey].items.push({id:row.id,name,note:note||undefined,_ct:row.created_time||'',...findCoords(name)});
+    groups[dayKey].items.push({id:row.id,name,note:note||undefined,_ct:row.created_time||'',...(place?.lat!=null?{lat:place.lat,lng:place.lon}:findCoords(name))});
   });
   Object.values(groups).forEach(g=>g.items.sort((a,b)=>a._ct<b._ct?-1:a._ct>b._ct?1:0));
   const order=Object.keys(groups).sort((a,b)=>{
@@ -389,16 +387,9 @@ async function loadDays(){
 
 // FLIGHT
 const FLIGHTS={
-  Joy:{
-    out:{tag:'Outbound · 去程',fromIata:'TPE',fromCity:'台北',toIata:'NRT',toCity:'東京',fno:'CI 100',dep:'08:50',arr:'13:15',date:'2026.09.25',dur:'4h 25m',airline:'China Airlines'},
-    ret:{tag:'Return · 回程',fromIata:'NRT',fromCity:'東京',toIata:'TPE',toCity:'台北',fno:'CI 105',dep:'17:55',arr:'20:35',date:'2026.10.04',dur:'2h 40m',airline:'China Airlines'},
-  },
-  Milla:{
-    out:{tag:'Outbound · 去程',fromIata:'TFU',fromCity:'成都',toIata:'NRT',toCity:'東京',fno:'3U 3961',dep:'09:25',arr:'15:10',date:'2026.09.25',dur:'5h 45m',airline:'四川航空 Sichuan Airlines'},
-    ret:{tag:'Return · 回程',fromIata:'NRT',fromCity:'東京',toIata:'TFU',toCity:'成都',fno:'3U 3962',dep:'16:40',arr:'21:00',date:'2026.10.04',dur:'4h 20m',airline:'四川航空 Sichuan Airlines'},
-  },
+  out:{tag:'Outbound · 去程',fromIata:'TPE',fromCity:'台北',toIata:'KIX',toCity:'大阪',fno:'CI 156',dep:'08:05',arr:'11:35',date:'2027.01.09',dur:'2h 30m',airline:'China Airlines'},
+  ret:{tag:'Return · 回程',fromIata:'KIX',fromCity:'大阪',toIata:'TPE',toCity:'台北',fno:'CI 173',dep:'19:00',arr:'21:25',date:'2027.01.16',dur:'3h 25m',airline:'China Airlines'},
 };
-let activeFlightPerson='Joy';
 function flightCard(leg){
   return`<div class="flight-card">
     <div class="fc-tag">${leg.tag}</div>
@@ -421,21 +412,14 @@ function flightCard(leg){
     </div>
   </div>`;
 }
-function renderFlight(person){
-  activeFlightPerson=person;
-  const f=FLIGHTS[person];
-  document.getElementById('flightBody').innerHTML=flightCard(f.out)+flightCard(f.ret);
-}
-function setFlightPerson(el){
-  document.querySelectorAll('#flightPersonTabs .wlt').forEach(e=>e.classList.remove('active'));
-  el.classList.add('active');
-  renderFlight(el.dataset.person);
+function renderFlight(){
+  document.getElementById('flightBody').innerHTML=flightCard(FLIGHTS.out)+flightCard(FLIGHTS.ret);
 }
 
 function go(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  if(id==='flight') renderFlight(activeFlightPerson);
+  if(id==='flight') renderFlight();
   if(id==='day') loadDays();
   if(id==='weather') loadWx();
   if(id==='cost') loadCostTotals();
@@ -686,7 +670,7 @@ function renderCostRecords(){
   const hasRecords=costRecords.length>0;
   // Tab bar
   const tabDays=['全部',...DAY_ORDER.filter(d=>groups[d])];
-  const dateShort={'第0天':'行前','第01天':'09/25','第02天':'09/26','第03天':'09/27','第04天':'09/28','第05天':'09/29','第06天':'09/30','第07天':'10/01','第08天':'10/02','第09天':'10/03','第10天':'10/04'};
+  const dateShort={'第0天':'行前','第01天':'01/09','第02天':'01/10','第03天':'01/11','第04天':'01/12','第05天':'01/13','第06天':'01/14','第07天':'01/15','第08天':'01/16'};
   let tabHtml='<div class="cr-day-tabs">';
   tabDays.forEach(d=>{
     const lbl=d==='全部'?'全部':dateShort[d]||d;
@@ -749,25 +733,25 @@ function deleteRecord(idx){
 }
 function showJpyHint(){
   const j=parseFloat(document.getElementById('cf-jpy').value)||0;
-  const r=parseFloat(document.getElementById('cf-rate').value)||0.21;
+  const r=parseFloat(document.getElementById('cf-rate').value)||0.25;
   const hint=document.getElementById('jpy-hint');
   if(hint)hint.textContent=j>0?`約 NT$ ${Math.round(j*r).toLocaleString()}`:'';
 }
 async function saveCost(){
   const name=document.getElementById('cf-name').value.trim();
   if(!name){showMsg('請填寫名稱',true);return;}
-  const rate=parseFloat(document.getElementById('cf-rate').value)||0.21;
+  const rate=parseFloat(document.getElementById('cf-rate').value)||0.25;
   const jpy=parseFloat(document.getElementById('cf-jpy').value)||null;
   const twd=parseFloat(document.getElementById('cf-twd').value)||null;
   const day=document.getElementById('cf-day').value;
   const pay=document.getElementById('cf-pay').value;
   const note=document.getElementById('cf-note').value.trim();
-  const dateMap={'第0天':'2026-09-24','第01天':'2026-09-25','第02天':'2026-09-26','第03天':'2026-09-27','第04天':'2026-09-28','第05天':'2026-09-29','第06天':'2026-09-30','第07天':'2026-10-01','第08天':'2026-10-02','第09天':'2026-10-03','第10天':'2026-10-04'};
   const btn=document.getElementById('saveBtn');
   btn.disabled=true;btn.innerHTML='<span class="spin"></span> 儲存中…';showMsg('');
   costRecords.push({name,jpy:jpy||0,twd:twd||0,day,pay,note,ts:Date.now()});
   saveCostLocal();loadCostTotals();
-  const payload={parent:{database_id:NOTION_DB_ID},properties:{'Name':{title:[{text:{content:name}}]},'旅途的第幾天':{select:{name:day}},'本趟匯率':{number:rate},'備註':{rich_text:[{text:{content:note||''}}]},'國家城市':{select:{name:'日本'}},'封存此趟行程':{checkbox:false},'日期':{date:{start:dateMap[day]}},'付款方式':{select:{name:pay}}}};
+  const payload={parent:{database_id:NOTION_DB_ID},properties:{'Name':{title:[{text:{content:name}}]},'旅途的第幾天':{select:{name:day}},'本趟匯率':{number:rate},'備註':{rich_text:[{text:{content:note||''}}]},'國家城市':{select:{name:'日本'}},'封存此趟行程':{checkbox:false},'付款方式':{select:{name:pay}}}};
+  if(DAYS[day]?.date)payload.properties['日期']={date:{start:DAYS[day].date}};
   if(jpy!==null)payload.properties['開銷紀錄 (外幣)']={number:jpy};
   if(twd!==null)payload.properties['開銷紀錄（台幣）']={number:twd};
   try{
