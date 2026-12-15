@@ -850,7 +850,7 @@ function renderVocab(){
   el.innerHTML=`<div class="vc-count">${vocab.length} 個單字</div>`+rows.map(({w,i})=>`<div class="cr-item">
     <div class="vc-row">
       <div class="vc-main"><div class="vc-jp">${escH(w.jp)}</div>${w.read?`<div class="vc-read">${escH(w.read)}</div>`:''}${w.zh?`<div class="vc-zh">${escH(w.zh)}</div>`:''}</div>
-      <button class="vc-play" id="vcp-${i}" onclick="speakWord(${i})" aria-label="播放發音">🔊</button>
+      <button class="vc-play" id="vcp-${i}" onclick="speakWord(${i})" aria-label="播放發音"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
     </div>
     <div class="cr-actions"><button class="cr-btn del" id="vcd-${i}" onclick="deleteWord(${i})">刪除</button></div>
   </div>`).join('');
