@@ -174,6 +174,18 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .cr-empty{text-align:center;padding:24px;color:var(--ink3);font-size:12px}
 .update-toast{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 16px);left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink2);color:#fff;border-radius:20px;padding:10px 20px;font-size:13px;font-weight:700;white-space:nowrap;z-index:999;transition:transform .3s ease;cursor:pointer;box-shadow:0 4px 20px rgba(77,88,111,0.3)}
 .update-toast.show{transform:translateX(-50%) translateY(0)}
+
+.vc-row{display:flex;align-items:center;gap:10px}
+.vc-main{flex:1;min-width:0}
+.vc-jp{font-size:19px;font-weight:700;color:var(--ink);line-height:1.3;word-break:break-all}
+.vc-read{font-size:12px;color:var(--ink3);margin-top:1px}
+.vc-zh{font-size:13px;color:var(--ink2);margin-top:3px}
+.vc-play{flex-shrink:0;width:42px;height:42px;border-radius:50%;border:1px solid var(--card-border);background:var(--accent);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px var(--accent-glow);transition:transform .15s}
+.vc-play:active{transform:scale(.92)}
+.vc-play.on{opacity:.6}
+.vc-tools{display:flex;gap:8px;align-items:center;margin:0 2px 10px}
+.vc-search{flex:1;margin-bottom:0}
+.vc-count{font-size:11px;color:var(--ink3);margin:2px 2px 8px}
 </style>
 </head>
 <body>
@@ -184,13 +196,14 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
   <div class="home-meta">
     <div class="home-dates">01.09 (Sat) — 01.16 (Sat)</div>
     <div class="home-sub">OSAKA・SAN'IN, JAPAN</div>
-    <div class="home-title">Japan 8 Days</div>
+    <div class="home-title" style="font-size:23px;letter-spacing:.5px">Osaka, Tottori et Izumoshi</div>
   </div>
   <div class="nav-grid">
     <div class="nav-btn" onclick="go('flight')"><div class="nb-icon">01</div><div class="nb-label">Flight Info</div><div class="nb-sub">去程 · 回程</div></div>
     <div class="nav-btn" onclick="go('day')"><div class="nb-icon">02</div><div class="nb-label">Day</div><div class="nb-sub">行程 Day 01–08</div></div>
     <div class="nav-btn" onclick="go('weather')"><div class="nb-icon">03</div><div class="nb-label">Weather</div><div class="nb-sub">即時天氣預報</div></div>
     <div class="nav-btn" onclick="go('cost')"><div class="nb-icon">04</div><div class="nb-label">Cost</div><div class="nb-sub">記錄花費</div></div>
+    <div class="nav-btn" style="grid-column:1/-1" onclick="go('vocab')"><div class="nb-icon">05</div><div class="nb-label">Words</div><div class="nb-sub">單字本 · 點喇叭聽發音</div></div>
   </div>
 </div>
 
@@ -215,6 +228,24 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;bac
     <div class="wlt" data-name="松江" data-lat="35.4681" data-lng="133.0484" onclick="setWxFixed(this)">松江</div>
   </div>
   <div class="s-body"><div id="wxBox"><div class="wx-loading">載入中…</div></div></div>
+</div>
+
+<div id="vocab" class="screen">
+  <div class="s-header"><div class="back-btn" onclick="go('home')">←</div><div class="s-title">Words</div></div>
+  <div class="s-body">
+    <div class="cost-wrap" style="margin-bottom:14px">
+      <label class="cf-lbl">日文 Japanese</label>
+      <input class="cf-in" id="vc-jp" type="text" placeholder="ex. 砂丘 / すみません" autocomplete="off" lang="ja">
+      <label class="cf-lbl">讀音 Reading（選填）</label>
+      <input class="cf-in" id="vc-read" type="text" placeholder="ex. さきゅう" autocomplete="off" lang="ja">
+      <label class="cf-lbl">中文 Meaning</label>
+      <input class="cf-in" id="vc-zh" type="text" placeholder="ex. 沙丘" autocomplete="off">
+      <button class="save-btn" onclick="addWord()">加入單字本</button>
+      <div class="save-msg" id="vcMsg"></div>
+    </div>
+    <div class="vc-tools"><input class="cf-in vc-search" id="vc-q" type="search" placeholder="搜尋單字" oninput="renderVocab()"></div>
+    <div id="vocabList"></div>
+  </div>
 </div>
 
 <div id="cost" class="screen">
@@ -343,9 +374,14 @@ function buildDaysFromRows(rows){
     const date=p['日期']?.date?.start||null;
     if(!groups[dayKey])groups[dayKey]={date:null,items:[]};
     if(date&&!groups[dayKey].date)groups[dayKey].date=date;
-    groups[dayKey].items.push({id:row.id,name,note:note||undefined,_ct:row.created_time||'',...(place?.lat!=null?{lat:place.lat,lng:place.lon}:findCoords(name))});
+    groups[dayKey].items.push({id:row.id,_ord:(typeof p['順序']?.number==='number'?p['順序'].number:null),name,note:note||undefined,_ct:row.created_time||'',...(place?.lat!=null?{lat:place.lat,lng:place.lon}:findCoords(name))});
   });
-  Object.values(groups).forEach(g=>g.items.sort((a,b)=>a._ct<b._ct?-1:a._ct>b._ct?1:0));
+  Object.values(groups).forEach(g=>g.items.sort((a,b)=>{
+    const ao=a._ord!=null,bo=b._ord!=null;
+    if(ao&&bo&&a._ord!==b._ord)return a._ord-b._ord;
+    if(ao!==bo)return ao?-1:1;
+    return a._ct<b._ct?-1:a._ct>b._ct?1:0;
+  }));
   const order=Object.keys(groups).sort((a,b)=>{
     const na=parseInt((a.match(/\d+/)||['0'])[0],10);
     const nb=parseInt((b.match(/\d+/)||['0'])[0],10);
@@ -423,6 +459,7 @@ function go(id){
   if(id==='day') loadDays();
   if(id==='weather') loadWx();
   if(id==='cost') loadCostTotals();
+  if(id==='vocab') renderVocab();
 }
 
 // DAY
@@ -764,6 +801,60 @@ async function saveCost(){
   ['cf-name','cf-jpy','cf-twd','cf-note'].forEach(id=>document.getElementById(id).value='');
 }
 function showMsg(msg,isErr=false){const el=document.getElementById('saveMsg');el.textContent=msg;el.className='save-msg'+(isErr?' err':'');}
+
+// VOCAB — 單字本，存在這支手機的 localStorage，點喇叭用系統日文語音朗讀
+let vocab=JSON.parse(localStorage.getItem('trip_vocab')||'[]');
+function saveVocab(){localStorage.setItem('trip_vocab',JSON.stringify(vocab));}
+let jaVoice=null;
+function pickJaVoice(){
+  if(!('speechSynthesis' in window))return;
+  const vs=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang));
+  jaVoice=vs.find(v=>/kyoko|o-ren|siri/i.test(v.name))||vs[0]||null;
+}
+if('speechSynthesis' in window){pickJaVoice();speechSynthesis.addEventListener?.('voiceschanged',pickJaVoice);}
+function speakWord(i){
+  const w=vocab[i];if(!w)return;
+  const msg=document.getElementById('vcMsg');
+  if(!('speechSynthesis' in window)){msg.textContent='這個瀏覽器不支援語音朗讀';msg.className='save-msg err';return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(w.read||w.jp);
+  u.lang='ja-JP';u.rate=0.85;
+  if(jaVoice)u.voice=jaVoice;
+  const btn=document.getElementById('vcp-'+i);
+  if(btn)btn.classList.add('on');
+  u.onend=u.onerror=()=>{const b=document.getElementById('vcp-'+i);if(b)b.classList.remove('on');};
+  speechSynthesis.speak(u);
+  if(!jaVoice){msg.textContent='手機上找不到日文語音，可能會用預設聲音唸（設定 → 輔助使用 → 語音內容可下載日文語音）';msg.className='save-msg err';}
+}
+function addWord(){
+  const jp=document.getElementById('vc-jp').value.trim();
+  const msg=document.getElementById('vcMsg');
+  if(!jp){msg.textContent='請填日文';msg.className='save-msg err';return;}
+  vocab.unshift({jp,read:document.getElementById('vc-read').value.trim(),zh:document.getElementById('vc-zh').value.trim(),ts:Date.now()});
+  saveVocab();
+  ['vc-jp','vc-read','vc-zh'].forEach(id=>document.getElementById(id).value='');
+  msg.textContent='已加入';msg.className='save-msg';
+  renderVocab();
+}
+function deleteWord(i){
+  const btn=document.getElementById('vcd-'+i);if(!btn)return;
+  if(btn.dataset.confirm==='1'){vocab.splice(i,1);saveVocab();renderVocab();}
+  else{btn.dataset.confirm='1';btn.textContent='確定？';setTimeout(()=>{if(btn.dataset.confirm==='1'){btn.dataset.confirm='';btn.textContent='刪除';}},2500);}
+}
+function renderVocab(){
+  const el=document.getElementById('vocabList');if(!el)return;
+  const q=(document.getElementById('vc-q')?.value||'').trim().toLowerCase();
+  const rows=vocab.map((w,i)=>({w,i})).filter(({w})=>!q||[w.jp,w.read,w.zh].some(t=>(t||'').toLowerCase().includes(q)));
+  if(!vocab.length){el.innerHTML='<div class="cr-empty">還沒有單字，上面輸入第一個吧</div>';return;}
+  if(!rows.length){el.innerHTML='<div class="cr-empty">沒有符合的單字</div>';return;}
+  el.innerHTML=`<div class="vc-count">${vocab.length} 個單字</div>`+rows.map(({w,i})=>`<div class="cr-item">
+    <div class="vc-row">
+      <div class="vc-main"><div class="vc-jp">${escH(w.jp)}</div>${w.read?`<div class="vc-read">${escH(w.read)}</div>`:''}${w.zh?`<div class="vc-zh">${escH(w.zh)}</div>`:''}</div>
+      <button class="vc-play" id="vcp-${i}" onclick="speakWord(${i})" aria-label="播放發音">🔊</button>
+    </div>
+    <div class="cr-actions"><button class="cr-btn del" id="vcd-${i}" onclick="deleteWord(${i})">刪除</button></div>
+  </div>`).join('');
+}
 
 let swWaiting=null;
 if('serviceWorker' in navigator){

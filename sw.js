@@ -1,5 +1,5 @@
 // sw.js — Osaka Trip PWA Service Worker
-const CACHE_NAME = 'osaka-trip-v18';
+const CACHE_NAME = 'osaka-trip-v19';
 const ASSETS = [
   './',
   './index.html',
